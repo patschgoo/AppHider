@@ -2,6 +2,8 @@ name: Build APK
 
 on:
   push:
+    branches: ['**']
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -58,3 +60,15 @@ jobs:
             --title "AppHider (latest build)" \
             --notes "Built from ${GITHUB_SHA::7}." \
             --target "$GITHUB_SHA"
+
+      # Pushing a tag like v1.0.0 publishes a versioned release with the APK.
+      - name: Publish versioned release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp AppHider.apk "AppHider-${GITHUB_REF_NAME}.apk"
+          gh release create "$GITHUB_REF_NAME" "AppHider-${GITHUB_REF_NAME}.apk" \
+            --title "AppHider ${GITHUB_REF_NAME}" \
+            --notes "Install the APK on Android 11 or newer. You also need Shizuku: https://shizuku.rikka.app/" \
+            --verify-tag
