@@ -26,7 +26,7 @@ Built for the TCL NxtPaper 70 Pro, works on any phone with Android 11 or newer.
    [Play Store](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api)
    or [GitHub](https://github.com/RikkaApps/Shizuku/releases).
 2. Download `AppHider.apk` from the
-   [latest release](../../releases/tag/latest) and install it.
+   [latest release](../../releases/latest) and install it.
 3. Open AppHider and follow the on-screen steps to start Shizuku and allow access.
 
 ## After a reboot
@@ -56,7 +56,7 @@ also restore an app from a computer with
 
 ## Building
 
-GitHub Actions builds the APK on every push (see `.github/workflows/build.yml`).
+GitHub Actions builds the APK on every push (see `.github/workflows/build.yml`). Each push to `main` publishes it as release `v<versionName>`; bump `versionName` in `app/build.gradle.kts` for a new release.
 Locally: `./gradlew assembleRelease` with the Android SDK installed (JDK 17+).
 
 ### Optional: stable signing key
